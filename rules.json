@@ -1,0 +1,75 @@
+{
+  "rules": [
+    {
+      "name": "LimitBreachRule",
+      "description": "Net > VaRLimit — marks the row as a limit breach.",
+      "isActive": true,
+      "priority": 1,
+      "conditionFn": "IsLimitBreached",
+      "actionFn": "SetLimitBreached",
+      "actionParameters": {
+        "severity": "HIGH",
+        "message": "VaR limit breached: Net exceeds VaRLimit"
+      }
+    },
+    {
+      "name": "NegativeNetRule",
+      "description": "Net < 0 (e.g. Macro Rates −111,859).",
+      "isActive": true,
+      "priority": 2,
+      "conditionFn": "IsNetNegative",
+      "actionFn": "SetNegativeNet",
+      "actionParameters": {
+        "severity": "MEDIUM",
+        "message": "Net value is negative — review required"
+      }
+    },
+    {
+      "name": "HighNetExposureRule",
+      "description": "Net > 5,000,000 (e.g. Non-Linear Trading NY Option 5,151,649).",
+      "isActive": true,
+      "priority": 3,
+      "conditionFn": "IsNetAbove5M",
+      "actionFn": "EscalateSeverity",
+      "actionParameters": {
+        "severity": "HIGH",
+        "message": "Net exposure exceeds 5,000,000 threshold"
+      }
+    },
+    {
+      "name": "LargeNetRule",
+      "description": "Net > 1,000,000 — informational flag.",
+      "isActive": true,
+      "priority": 4,
+      "conditionFn": "IsNetAbove1M",
+      "actionFn": "EscalateSeverity",
+      "actionParameters": {
+        "severity": "MEDIUM",
+        "message": "Net exposure exceeds 1,000,000"
+      }
+    },
+    {
+      "name": "NoVaRLimitRule",
+      "description": "Leaf row has no VaR limit configured.",
+      "isActive": true,
+      "priority": 5,
+      "conditionFn": "IsLeafWithNoLimit",
+      "actionFn": "AddInfo",
+      "actionParameters": {
+        "message": "No VaR limit configured for this node"
+      }
+    },
+    {
+      "name": "MaxNetInReportRule",
+      "description": "Highest Net exposure across the entire report.",
+      "isActive": true,
+      "priority": 6,
+      "conditionFn": "IsMaxNetInReport",
+      "actionFn": "SetFlag",
+      "actionParameters": {
+        "flagKey": "IsMaxNet",
+        "message": "Highest Net exposure in this report"
+      }
+    }
+  ]
+}
