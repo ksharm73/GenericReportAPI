@@ -1,0 +1,141 @@
+{
+  "success": true,
+  "message": "VaR Hierarchy Report generated successfully.",
+  "reportId": "var",
+  "reportTitle": "VaR Hierarchy Report",
+  "reportDate": "2025-12-05T00:00:00",
+  "revalType": "EOD",
+  "generatedAt": "2026-03-12T14:16:50Z",
+  "totalRows": 6,
+  "rulesApplied": 9,
+
+  "schema": {
+    "columns": [
+      {
+        "key": "hierarchy",
+        "header": "Hierarchy",
+        "columnRole": "label",
+        "dataType": "string",
+        "nullText": "–",
+        "order": 1,
+        "sortable": false,
+        "styleHint": "indent-by-depth",
+        "isRequired": true
+      },
+      {
+        "key": "net",
+        "header": "Net",
+        "columnRole": "value",
+        "dataType": "number",
+        "format": "decimal:10",
+        "nullText": "None",
+        "order": 2,
+        "sortable": true,
+        "isRequired": true
+      },
+      {
+        "key": "varLimit",
+        "header": "VaR Limit",
+        "columnRole": "value",
+        "dataType": "number",
+        "format": "decimal:2",
+        "nullText": "None",
+        "order": 3,
+        "sortable": true,
+        "isRequired": true
+      }
+    ],
+
+    "dataKeyMappings": [
+      { "dataKey": "DPG_VAR_Net_Net",                              "labelText": "VaR",                            "valueColumn": "net",      "rowOrder": 0, "depth": 0, "isSummary": true  },
+      { "dataKey": "DPG_VAR_VaR*_Net",                             "labelText": "VaR",                            "valueColumn": "varLimit", "rowOrder": 0, "depth": 0, "isSummary": true  },
+      { "dataKey": "DPG_VAR_Net_HK Trading_HK",                    "labelText": "HK Trading (HK)",                "valueColumn": "net",      "rowOrder": 2, "depth": 2, "isSummary": false },
+      { "dataKey": "DPG_VAR_VaR*_HK Trading_HK",                   "labelText": "HK Trading (HK)",                "valueColumn": "varLimit", "rowOrder": 2, "depth": 2, "isSummary": false },
+      { "dataKey": "DPG_VAR_Net_LN Trading_LN",                    "labelText": "LN Trading (LN)",                "valueColumn": "net",      "rowOrder": 3, "depth": 2, "isSummary": false },
+      { "dataKey": "DPG_VAR_VaR*_LN Trading_LN",                   "labelText": "LN Trading (LN)",                "valueColumn": "varLimit", "rowOrder": 3, "depth": 2, "isSummary": false },
+      { "dataKey": "DPG_VAR_Net_NY Linear Trading_LATAM",           "labelText": "Linear Trading (LATAM)",         "valueColumn": "net",      "rowOrder": 4, "depth": 2, "isSummary": false },
+      { "dataKey": "DPG_VAR_VaR*_NY Linear Trading_LATAM",          "labelText": "Linear Trading (LATAM)",         "valueColumn": "varLimit", "rowOrder": 4, "depth": 2, "isSummary": false },
+      { "dataKey": "DPG_VAR_Net_NY Linear Trading_NYRates",         "labelText": "Linear Trading (NY Rates)",      "valueColumn": "net",      "rowOrder": 5, "depth": 2, "isSummary": false },
+      { "dataKey": "DPG_VAR_VaR*_NY Linear Trading_NYRates",        "labelText": "Linear Trading (NY Rates)",      "valueColumn": "varLimit", "rowOrder": 5, "depth": 2, "isSummary": false },
+      { "dataKey": "DPG_VAR_Net_NY Non-Linear Trading_NYOption",    "labelText": "Non-Linear Trading (NY Option)", "valueColumn": "net",      "rowOrder": 6, "depth": 2, "isSummary": false },
+      { "dataKey": "DPG_VAR_VaR*_NY Non-Linear Trading_NYOption",   "labelText": "Non-Linear Trading (NY Option)", "valueColumn": "varLimit", "rowOrder": 6, "depth": 2, "isSummary": false }
+    ]
+  },
+
+  "rows": [
+    {
+      "labelText": "VaR",
+      "values":    { "net": 6854475.3944, "varLimit": null },
+      "meta":      { "depth": 0, "isSummary": true,  "rowOrder": 0 },
+      "annotations": {
+        "severity": "HIGH",
+        "ruleMessages": ["Net exposure exceeds 5,000,000 threshold", "Highest Net exposure in this report"],
+        "firedRules":   ["HighNetExposureRule", "MaxNetInReportRule"],
+        "flags":        { "IsMaxNet": true }
+      }
+    },
+    {
+      "labelText": "HK Trading (HK)",
+      "values":    { "net": 362766.6049, "varLimit": null },
+      "meta":      { "depth": 2, "isSummary": false, "rowOrder": 2 },
+      "annotations": {
+        "severity": null,
+        "ruleMessages": ["No VaR limit configured for this node"],
+        "firedRules":   ["NoVaRLimitRule"],
+        "flags":        {}
+      }
+    },
+    {
+      "labelText": "LN Trading (LN)",
+      "values":    { "net": 1380205.0078, "varLimit": null },
+      "meta":      { "depth": 2, "isSummary": false, "rowOrder": 3 },
+      "annotations": {
+        "severity": "MEDIUM",
+        "ruleMessages": ["Net exposure exceeds 1,000,000", "No VaR limit configured for this node"],
+        "firedRules":   ["LargeNetRule", "NoVaRLimitRule"],
+        "flags":        {}
+      }
+    },
+    {
+      "labelText": "Linear Trading (LATAM)",
+      "values":    { "net": 153499.2008, "varLimit": null },
+      "meta":      { "depth": 2, "isSummary": false, "rowOrder": 4 },
+      "annotations": {
+        "severity": null,
+        "ruleMessages": ["No VaR limit configured for this node"],
+        "firedRules":   ["NoVaRLimitRule"],
+        "flags":        {}
+      }
+    },
+    {
+      "labelText": "Linear Trading (NY Rates)",
+      "values":    { "net": 2477674.711, "varLimit": null },
+      "meta":      { "depth": 2, "isSummary": false, "rowOrder": 5 },
+      "annotations": {
+        "severity": "MEDIUM",
+        "ruleMessages": ["Net exposure exceeds 1,000,000", "No VaR limit configured for this node"],
+        "firedRules":   ["LargeNetRule", "NoVaRLimitRule"],
+        "flags":        {}
+      }
+    },
+    {
+      "labelText": "Non-Linear Trading (NY Option)",
+      "values":    { "net": 5151649.2715, "varLimit": null },
+      "meta":      { "depth": 2, "isSummary": false, "rowOrder": 6 },
+      "annotations": {
+        "severity": "HIGH",
+        "ruleMessages": ["Net exposure exceeds 5,000,000 threshold", "Net exposure exceeds 1,000,000", "No VaR limit configured for this node"],
+        "firedRules":   ["HighNetExposureRule", "LargeNetRule", "NoVaRLimitRule"],
+        "flags":        {}
+      }
+    }
+  ],
+
+  "summary": {
+    "totalNet": 10525790.885,
+    "limitBreachCount": 0,
+    "negativeNetCount": 0,
+    "highSeverityCount": 2,
+    "mediumSeverityCount": 2
+  }
+}
